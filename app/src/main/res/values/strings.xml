@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vertex Bank</string>
+    <string name="tagline">Banking at the peak of simplicity</string>
+
+    <!-- Titles (also used as navigation labels) -->
+    <string name="title_login">Log in</string>
+    <string name="title_signup">Create account</string>
+    <string name="title_dashboard">Vertex Bank</string>
+    <string name="title_accounts">My accounts</string>
+    <string name="title_transfer">Transfer money</string>
+    <string name="title_cards">My cards</string>
+    <string name="title_more">My profile</string>
+    <string name="title_account_detail">Account details</string>
+    <string name="title_open_account">Open account</string>
+    <string name="title_deposit">Deposit</string>
+    <string name="title_beneficiaries">Beneficiaries</string>
+    <string name="title_beneficiary_edit">Add beneficiary</string>
+    <string name="title_beneficiary_edit_existing">Edit beneficiary</string>
+    <string name="title_profile">Personal information</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_about">About Vertex Bank</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_transfer">Transfer</string>
+    <string name="nav_cards">Cards</string>
+    <string name="nav_more">Profile</string>
+
+    <!-- Actions -->
+    <string name="action_login">Log in</string>
+    <string name="action_logout">Log out</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_about">About Vertex Bank</string>
+    <string name="action_use_demo">Use demo</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_changes">Save changes</string>
+    <string name="action_submit">Submit</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_sync">Sync with server</string>
+    <string name="action_see_accounts">View accounts</string>
+    <string name="action_deposit">Deposit money</string>
+    <string name="action_review_transfer">Review transfer</string>
+    <string name="action_manage_beneficiaries">Manage beneficiaries</string>
+    <string name="action_add_beneficiary">Add beneficiary</string>
+    <string name="action_close_account">Close account</string>
+    <string name="action_apply_card">Apply for a card</string>
+    <string name="action_cancel_application">Cancel</string>
+    <string name="action_approve_demo">Approve (demo)</string>
+    <string name="action_change_password">Change password</string>
+
+    <!-- Login / sign-up -->
+    <string name="login_welcome">Welcome back</string>
+    <string name="login_subtitle">Secure banking for everyday life</string>
+    <string name="login_no_account">New to Vertex Bank?</string>
+    <string name="login_demo_hint">Demo account: demo@vertexbank.com / Demo1234</string>
+    <string name="signup_heading">Join Vertex Bank</string>
+    <string name="signup_subtitle">It takes less than a minute. You can open your first account right after.</string>
+    <string name="signup_terms">I agree to the Terms of Service and Privacy Policy</string>
+    <string name="logout_confirm">Do you want to log out of Vertex Bank?</string>
+
+    <!-- Data source -->
+    <string name="data_source_offline_short">Offline demo</string>
+    <string name="data_source_server_short">Server: %1$s</string>
+    <string name="data_source_server_chip">Connected to server</string>
+    <string name="server_settings_title">Data source</string>
+    <string name="server_settings_body">Use the on-device demo data, or connect to the Vertex Bank web backend (the same database as the web app). Room keeps a local copy in both cases.</string>
+    <string name="server_settings_switch">Connect to Vertex Bank server</string>
+    <string name="server_settings_helper">Emulator → your PC: http://10.0.2.2:8080/bank/</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_total_balance">Total balance</string>
+    <string name="dashboard_income">Income (month)</string>
+    <string name="dashboard_expenses">Spent (month)</string>
+    <string name="dashboard_recent">Recent activity</string>
+    <string name="quick_beneficiaries">Payees</string>
+    <string name="quick_open">New account</string>
+    <string name="no_account_title">You don\'t have an account yet</string>
+    <string name="no_account_body">Open your first Vertex Bank account to start sending and receiving money.</string>
+    <plurals name="active_accounts">
+        <item quantity="one">%d active account</item>
+        <item quantity="other">%d active accounts</item>
+    </plurals>
+
+    <!-- Accounts -->
+    <string name="account_statement">Statement</string>
+    <string name="account_settings">Account settings</string>
+    <string name="account_meta">%1$s · %2$s · Opened %3$s</string>
+    <string name="filter_all">All</string>
+    <string name="filter_in">Money in</string>
+    <string name="filter_out">Money out</string>
+    <string name="close_account_title">Close this account?</string>
+    <string name="close_account_message">The account must have a zero balance. Its cards will be cancelled. This cannot be undone.</string>
+    <string name="copied">Account number copied</string>
+    <string name="open_account_heading">Open a new account</string>
+    <string name="open_account_subtitle">We need a few details to verify your identity (KYC), just like at the branch.</string>
+    <string name="open_account_confirm">I confirm the information above is correct</string>
+    <string name="section_account">Account</string>
+    <string name="section_personal">Personal information</string>
+    <string name="need_account_first">Open an account first</string>
+
+    <!-- Transfer / deposit -->
+    <string name="transfer_heading">Send money</string>
+    <string name="transfer_subtitle">Between your accounts, to a saved beneficiary or to any Vertex Bank account.</string>
+    <string name="transfer_type_own">Own</string>
+    <string name="transfer_type_beneficiary">Payee</string>
+    <string name="transfer_type_other">Account no.</string>
+    <string name="available_balance">Available: %1$s</string>
+    <string name="confirm_transfer_title">Confirm transfer</string>
+    <string name="no_beneficiaries_hint">No beneficiaries yet. Tap \"Manage beneficiaries\" to add one.</string>
+    <string name="deposit_heading">Add money</string>
+    <string name="deposit_subtitle">Top up any of your accounts by card, at an ATM or with PayPal.</string>
+    <string name="deposit_method">Deposit method</string>
+    <string name="method_card">Card</string>
+    <string name="method_atm">ATM</string>
+    <string name="method_paypal">PayPal</string>
+
+    <!-- Beneficiaries -->
+    <string name="beneficiaries_hint">Tap to edit · swipe to delete · use the arrow to send money</string>
+    <string name="beneficiary_add_heading">New beneficiary</string>
+    <string name="beneficiary_edit_heading">Edit beneficiary</string>
+    <string name="beneficiary_deleted">%1$s deleted</string>
+    <string name="delete_beneficiary_title">Delete beneficiary?</string>
+    <string name="delete_beneficiary_message">%1$s will be removed from your saved recipients.</string>
+
+    <!-- Cards -->
+    <string name="cards_heading">Your cards</string>
+    <string name="cards_pending">Pending applications</string>
+    <string name="cards_pending_hint_offline">In the web app a bank admin approves applications. In offline demo mode you can approve them yourself.</string>
+    <string name="cards_pending_hint_server">A Vertex Bank admin will review your application in the admin portal.</string>
+    <string name="card_freeze">Freeze</string>
+    <string name="card_frozen">FROZEN</string>
+    <string name="card_linked">Linked to %1$s</string>
+    <string name="card_type_debit">Debit</string>
+    <string name="card_type_credit">Credit</string>
+    <string name="application_pending">Applied %1$s · Pending review</string>
+
+    <!-- Profile / settings -->
+    <string name="profile_contact">Contact details</string>
+    <string name="profile_password">Password</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_data_source">Data source</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_offline_mode">Offline demo (on-device Room database)</string>
+    <string name="settings_offline_details">All data is stored on this phone. To use the Vertex Bank server, log out and tap the data-source chip on the login screen.</string>
+    <string name="settings_server_mode">Vertex Bank web backend</string>
+    <string name="settings_server_details">Server: %1$s\nData is cached in Room and refreshed after every action. Use \"Sync\" in the top bar to refresh manually.</string>
+    <string name="settings_version">Vertex Bank for Android · v%1$s</string>
+
+    <!-- Empty states -->
+    <string name="empty_transactions">No transactions yet</string>
+    <string name="empty_accounts">You have no active accounts.\nTap \"Open account\" to create one.</string>
+    <string name="empty_beneficiaries">No saved beneficiaries.\nAdd people you pay often.</string>
+    <string name="empty_cards">No cards yet. Apply for a debit or credit card below.</string>
+
+    <!-- Hints -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_current_password">Current password</string>
+    <string name="hint_new_password">New password</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="hint_server_url">Server address</string>
+    <string name="hint_account_type">Account type</string>
+    <string name="hint_currency">Currency</string>
+    <string name="hint_initial_deposit">Initial deposit</string>
+    <string name="hint_dob">Date of birth</string>
+    <string name="hint_nationality">Nationality</string>
+    <string name="hint_id_number">Emirates ID / national ID</string>
+    <string name="hint_passport">Passport number</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_monthly_income">Monthly income</string>
+    <string name="hint_from_account">From account</string>
+    <string name="hint_to_account">To account</string>
+    <string name="hint_beneficiary">Beneficiary</string>
+    <string name="hint_recipient_account">Recipient account number</string>
+    <string name="hint_recipient_name">Recipient name</string>
+    <string name="hint_amount">Amount</string>
+    <string name="hint_description">Description</string>
+    <string name="hint_atm_location">ATM location</string>
+    <string name="hint_paypal_email">PayPal email</string>
+    <string name="hint_card_number">Card number (16 digits)</string>
+    <string name="hint_beneficiary_name">Beneficiary name</string>
+    <string name="hint_account_number">Account number</string>
+    <string name="hint_bank">Bank</string>
+    <string name="hint_link_account">Link to account</string>
+    <string name="hint_card_type">Card type</string>
+
+    <!-- Helper texts -->
+    <string name="helper_optional">Optional</string>
+    <string name="helper_username">3–20 letters, numbers or _</string>
+    <string name="helper_password">At least 8 characters with a letter and a number</string>
+    <string name="helper_currency_change">Currency can only change when the balance is zero</string>
+    <string name="helper_deposit_limit">Up to 100,000 per deposit</string>
+
+    <!-- Validation errors -->
+    <string name="error_required">This field is required</string>
+    <string name="error_select">Please make a selection</string>
+    <string name="error_email">Enter a valid email address</string>
+    <string name="error_username">3–20 characters: letters, numbers and _ only</string>
+    <string name="error_password">Min. 8 characters, with at least one letter and one number</string>
+    <string name="error_password_match">Passwords do not match</string>
+    <string name="error_password_same">New password must be different</string>
+    <string name="error_full_name">Use 2–50 letters and spaces only</string>
+    <string name="error_phone">Enter a valid phone number (7–15 digits)</string>
+    <string name="error_account_number">Account number must be 8–20 digits</string>
+    <string name="error_id_number">Enter a valid ID (5–20 letters, digits or -)</string>
+    <string name="error_amount">Enter a valid amount</string>
+    <string name="error_amount_positive">Amount must be greater than zero</string>
+    <string name="error_amount_max">Amount is above the allowed limit</string>
+    <string name="error_amount_decimals">Use at most 2 decimal places</string>
+    <string name="error_insufficient">Insufficient balance</string>
+    <string name="error_same_account">Choose a different account</string>
+    <string name="error_card_number">Card number must be 16 digits</string>
+    <string name="error_age">You must be at least 18 years old</string>
+    <string name="error_too_long">Text is too long</string>
+    <string name="error_url">Enter a valid http:// address</string>
+
+    <!-- Accessibility -->
+    <string name="cd_logo">Vertex Bank logo</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_copy_number">Copy account number</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_send_money">Send money</string>
+
+    <!-- About: Problem – Solution summary -->
+    <string name="about_problem_title">The problem</string>
+    <string name="about_problem">Many customers, especially students and young professionals, still have to visit a branch or use a desktop website to check balances, move money between accounts or manage their cards. Bank websites are hard to use on a phone, do not work without a stable connection and make simple tasks such as freezing a lost card slow.</string>
+    <string name="about_solution_title">Our solution</string>
+    <string name="about_solution">Vertex Bank for Android brings the Vertex Bank web platform to the phone. Customers can open accounts, see their balance and statement, transfer money, deposit funds, save beneficiaries and freeze or apply for cards in a few taps. Data is stored in an on-device Room database, so the app stays fast and usable offline, and it can sync with the same backend as the web app.</string>
+    <string name="about_users_title">Target users</string>
+    <string name="about_users">Retail customers of Vertex Bank: university students, young professionals and families who want to manage their money from their phone at any time.</string>
+    <string name="about_features_title">Key features</string>
+    <string name="about_features">• Secure login and sign-up (PBKDF2 password hashing)\n• Dashboard with total balance and monthly income/spending\n• Open, edit and close accounts (KYC form)\n• Transfers: own accounts, beneficiaries, any Vertex account\n• Deposits by card, ATM or PayPal\n• Beneficiaries: add, edit, delete with undo\n• Cards: apply, freeze and unfreeze\n• Light and dark mode</string>
+    <string name="about_tech_title">How it is built</string>
+    <string name="about_tech">Kotlin · MVVM (ViewModel + LiveData) · Navigation Component · Room (entities, DAOs, repository) · Kotlin coroutines · Retrofit + Moshi · Material 3</string>
+    <string name="about_course">INT429 Mobile Applications · Ajman University · Fall 2026/2027</string>
+</resources>

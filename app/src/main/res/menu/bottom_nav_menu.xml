@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item ids match the destination ids in main_nav_graph so NavigationUI can wire them. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/accountsFragment"
+        android:icon="@drawable/ic_accounts"
+        android:title="@string/nav_accounts" />
+    <item
+        android:id="@+id/transferFragment"
+        android:icon="@drawable/ic_transfer"
+        android:title="@string/nav_transfer" />
+    <item
+        android:id="@+id/cardsFragment"
+        android:icon="@drawable/ic_card"
+        android:title="@string/nav_cards" />
+    <item
+        android:id="@+id/moreFragment"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_more" />
+</menu>

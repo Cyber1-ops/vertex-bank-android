@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <!-- ============ Top-level destinations (bottom navigation) ============ -->
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.vertexbank.app.ui.dashboard.DashboardFragment"
+        android:label="@string/title_dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_transfer"
+            app:destination="@id/transferFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_deposit"
+            app:destination="@id/depositFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_beneficiaries"
+            app:destination="@id/beneficiariesFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_open_account"
+            app:destination="@id/openAccountFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_account_detail"
+            app:destination="@id/accountDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountsFragment"
+        android:name="com.vertexbank.app.ui.accounts.AccountsFragment"
+        android:label="@string/title_accounts"
+        tools:layout="@layout/fragment_accounts">
+        <action
+            android:id="@+id/action_accounts_to_account_detail"
+            app:destination="@id/accountDetailFragment" />
+        <action
+            android:id="@+id/action_accounts_to_open_account"
+            app:destination="@id/openAccountFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/transferFragment"
+        android:name="com.vertexbank.app.ui.transfer.TransferFragment"
+        android:label="@string/title_transfer"
+        tools:layout="@layout/fragment_transfer">
+        <argument
+            android:name="beneficiaryId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_transfer_to_beneficiaries"
+            app:destination="@id/beneficiariesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cardsFragment"
+        android:name="com.vertexbank.app.ui.cards.CardsFragment"
+        android:label="@string/title_cards"
+        tools:layout="@layout/fragment_cards" />
+
+    <fragment
+        android:id="@+id/moreFragment"
+        android:name="com.vertexbank.app.ui.profile.MoreFragment"
+        android:label="@string/title_more"
+        tools:layout="@layout/fragment_more">
+        <action
+            android:id="@+id/action_more_to_profile"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_more_to_settings"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_more_to_beneficiaries"
+            app:destination="@id/beneficiariesFragment" />
+        <action
+            android:id="@+id/action_more_to_about"
+            app:destination="@id/aboutActivity" />
+    </fragment>
+
+    <!-- ============ Detail destinations ============ -->
+
+    <fragment
+        android:id="@+id/accountDetailFragment"
+        android:name="com.vertexbank.app.ui.accounts.AccountDetailFragment"
+        android:label="@string/title_account_detail"
+        tools:layout="@layout/fragment_account_detail">
+        <argument
+            android:name="accountId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_account_detail_to_deposit"
+            app:destination="@id/depositFragment" />
+        <action
+            android:id="@+id/action_account_detail_to_transfer"
+            app:destination="@id/transferFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/openAccountFragment"
+        android:name="com.vertexbank.app.ui.accounts.OpenAccountFragment"
+        android:label="@string/title_open_account"
+        tools:layout="@layout/fragment_open_account" />
+
+    <fragment
+        android:id="@+id/depositFragment"
+        android:name="com.vertexbank.app.ui.deposit.DepositFragment"
+        android:label="@string/title_deposit"
+        tools:layout="@layout/fragment_deposit">
+        <argument
+            android:name="accountId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/beneficiariesFragment"
+        android:name="com.vertexbank.app.ui.beneficiaries.BeneficiariesFragment"
+        android:label="@string/title_beneficiaries"
+        tools:layout="@layout/fragment_beneficiaries">
+        <action
+            android:id="@+id/action_beneficiaries_to_edit"
+            app:destination="@id/beneficiaryEditFragment" />
+        <action
+            android:id="@+id/action_beneficiaries_to_transfer"
+            app:destination="@id/transferFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/beneficiaryEditFragment"
+        android:name="com.vertexbank.app.ui.beneficiaries.BeneficiaryEditFragment"
+        android:label="@string/title_beneficiary_edit"
+        tools:layout="@layout/fragment_beneficiary_edit">
+        <argument
+            android:name="beneficiaryId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.vertexbank.app.ui.profile.ProfileFragment"
+        android:label="@string/title_profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.vertexbank.app.ui.profile.SettingsFragment"
+        android:label="@string/title_settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <activity
+        android:id="@+id/aboutActivity"
+        android:name="com.vertexbank.app.ui.about.AboutActivity"
+        android:label="@string/title_about" />
+</navigation>

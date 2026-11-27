@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vertex Bank palette, taken from the web app's style.css (Tailwind-like slate/blue scale). -->
+<resources>
+    <!-- Brand constants (same in light and dark) -->
+    <color name="brand_navy">#0B1220</color>
+    <color name="brand_blue_900">#1E3A8A</color>
+    <color name="brand_blue_700">#1D4ED8</color>
+    <color name="brand_blue_600">#2563EB</color>
+    <color name="brand_blue_400">#60A5FA</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+
+    <!-- Light theme roles -->
+    <color name="vb_primary">#2563EB</color>
+    <color name="vb_on_primary">#FFFFFF</color>
+    <color name="vb_primary_container">#DBEAFE</color>
+    <color name="vb_on_primary_container">#1E3A8A</color>
+    <color name="vb_secondary">#1E3A8A</color>
+    <color name="vb_on_secondary">#FFFFFF</color>
+    <color name="vb_secondary_container">#E0E7FF</color>
+    <color name="vb_on_secondary_container">#1E293B</color>
+    <color name="vb_background">#F8FAFC</color>
+    <color name="vb_on_background">#1E293B</color>
+    <color name="vb_surface">#FFFFFF</color>
+    <color name="vb_on_surface">#1E293B</color>
+    <color name="vb_surface_variant">#F1F5F9</color>
+    <color name="vb_on_surface_variant">#64748B</color>
+    <color name="vb_surface_container_lowest">#FFFFFF</color>
+    <color name="vb_surface_container_low">#FFFFFF</color>
+    <color name="vb_surface_container">#F1F5F9</color>
+    <color name="vb_surface_container_high">#E9EEF5</color>
+    <color name="vb_surface_container_highest">#E2E8F0</color>
+    <color name="vb_outline">#CBD5E1</color>
+    <color name="vb_outline_variant">#E2E8F0</color>
+    <color name="vb_error">#DC2626</color>
+    <color name="vb_on_error">#FFFFFF</color>
+    <color name="vb_error_container">#FEE2E2</color>
+    <color name="vb_on_error_container">#7F1D1D</color>
+
+    <!-- Semantic colours used for money in/out and statuses -->
+    <color name="vb_success">#16A34A</color>
+    <color name="vb_success_container">#DCFCE7</color>
+    <color name="vb_warning">#D97706</color>
+    <color name="vb_warning_container">#FEF3C7</color>
+    <color name="vb_danger">#DC2626</color>
+    <color name="vb_danger_container">#FEE2E2</color>
+    <color name="vb_divider">#E2E8F0</color>
+</resources>
