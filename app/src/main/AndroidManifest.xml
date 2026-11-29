@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- "Money received" notifications (runtime permission on Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Background sync while logged in to the server (TransferWatchService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <application
         android:name=".VertexBankApp"
@@ -43,5 +48,11 @@
             android:name=".ui.about.AboutActivity"
             android:exported="false"
             android:parentActivityName=".ui.main.MainActivity" />
+
+        <!-- Keeps syncing with the server in the background (incoming-transfer notifications) -->
+        <service
+            android:name=".notifications.TransferWatchService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
     </application>
 </manifest>

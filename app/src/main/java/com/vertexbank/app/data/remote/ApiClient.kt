@@ -40,6 +40,17 @@ object ApiClient {
         val client = OkHttpClient.Builder()
             .cookieJar(SessionCookieJar(session))
             .addInterceptor(logging)
+            .addInterceptor { chain ->
+                val response = chain.proceed(chain.request())
+                val path = chain.request().url.encodedPath
+                // 401 on anything except login/logout = our server session is no longer valid.
+                if (response.code == 401 && !path.endsWith("/api/login") && !path.endsWith("/api/logout") &&
+                    session.isLoggedIn
+                ) {
+                    SessionEvents.notifyExpired()
+                }
+                response
+            }
             .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .build()

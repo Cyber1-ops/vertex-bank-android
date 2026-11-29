@@ -28,7 +28,8 @@ class MainViewModel(
     val syncMessage: LiveData<Event<String>> = _syncMessage
 
     init {
-        // Refresh the Room cache from the server once when the banking area opens.
+        // Server mode: refresh the Room cache once now. After that TransferWatchService keeps it
+        // in sync every few seconds (also in the background) and posts "money received" alerts.
         if (session.serverMode && session.isLoggedIn) sync(silent = true)
     }
 

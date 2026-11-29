@@ -61,6 +61,18 @@ Repositories ──► Room (single source of truth, LiveData queries)
   then `/api/sync` downloads a fresh snapshot into Room. The screens always read from Room. Each mode
   has its own database file.
 
+## Live updates and "money received" notifications (server mode)
+
+* After login, `TransferWatchService` (a foreground service with a quiet "Vertex Bank is connected"
+  notification) calls `/api/sync` every 5 seconds, even when the app is in the background.
+* `RemoteSync` compares the snapshot with Room. Each transfer received from another customer raises a
+  notification such as "You received AED 75.25 · From Sara Ali" (`TransferNotifier`), plus an in-app snackbar.
+  Balances and history on every screen update by themselves, because the screens observe Room.
+* Every sync makes Room match the server exactly, so items deleted on the server disappear from the phone.
+* If the server restarts (session lost), the app shows "Your server session has ended" and returns to login.
+* Two-phone demo: run the Docker backend, set both phones to `http://<PC-IP>:8080/bank/`, log in as
+  `demo@…` on one and `sara@…` on the other, then transfer to the saved beneficiary.
+
 ## Backend JSON API (`backend-api/`)
 
 The web app's servlets return HTML pages, so the phone can't use them directly.

@@ -19,7 +19,8 @@ import com.vertexbank.app.data.repository.UserRepository
  */
 object ServiceLocator {
 
-    private lateinit var appContext: Context
+    lateinit var appContext: Context
+        private set
     lateinit var session: SessionManager
         private set
 

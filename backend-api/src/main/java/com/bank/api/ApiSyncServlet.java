@@ -1,8 +1,12 @@
 package com.bank.api;
 
 import java.io.IOException;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+import com.bank.models.TransactionRecord;
 import com.bank.models.User;
 import com.bank.utils.CardDBUtil;
 import com.bank.utils.DatabaseUtil;
@@ -33,7 +37,14 @@ public class ApiSyncServlet extends HttpServlet {
         body.put("ok", true);
         body.put("user", ApiSupport.userJson(user));
         body.put("accounts", ApiSupport.list(DatabaseUtil.getActiveUserAccounts(userId), ApiSupport::accountJson));
-        body.put("transactions", ApiSupport.list(TransferDBUtil.getUserTransactions(userId, 200), ApiSupport::transactionJson));
+        List<TransactionRecord> transactions = TransferDBUtil.getUserTransactions(userId, 200);
+        Set<Long> accountIds = new HashSet<>();
+        for (TransactionRecord t : transactions) {
+            if (t.getFromAccountId() != null) accountIds.add(t.getFromAccountId());
+            if (t.getToAccountId() != null) accountIds.add(t.getToAccountId());
+        }
+        Map<Long, String> owners = ApiSupport.accountOwnerNames(accountIds);
+        body.put("transactions", ApiSupport.list(transactions, t -> ApiSupport.transactionJson(t, owners)));
         body.put("beneficiaries", ApiSupport.list(TransferDBUtil.getAllBeneficiary(userId), ApiSupport::beneficiaryJson));
         body.put("cards", ApiSupport.list(CardDBUtil.getUserCards(userId), ApiSupport::cardJson));
         body.put("applications", ApiSupport.list(CardDBUtil.getUserCardApplications(userId), ApiSupport::applicationJson));

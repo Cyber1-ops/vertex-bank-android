@@ -170,6 +170,33 @@ public final class ApiSupport {
         return m;
     }
 
+    /** Full name of the owner of each account id (used to show "received from Sara Ali"). */
+    public static Map<Long, String> accountOwnerNames(Collection<Long> accountIds) {
+        Map<Long, String> names = new java.util.HashMap<>();
+        if (accountIds.isEmpty()) return names;
+        StringBuilder in = new StringBuilder();
+        for (int i = 0; i < accountIds.size(); i++) in.append(i == 0 ? "?" : ",?");
+        String sql = "SELECT a.account_id, u.full_name FROM account a JOIN `user` u ON u.user_id = a.user_id "
+            + "WHERE a.account_id IN (" + in + ")";
+        try (Connection c = DatabaseUtil.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            int i = 1;
+            for (Long id : accountIds) ps.setLong(i++, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) names.put(rs.getLong(1), rs.getString(2));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return names;
+    }
+
+    public static Map<String, Object> transactionJson(TransactionRecord t, Map<Long, String> owners) {
+        Map<String, Object> m = transactionJson(t);
+        m.put("fromName", t.getFromAccountId() == null ? null : owners.get(t.getFromAccountId()));
+        m.put("toName", t.getToAccountId() == null ? null : owners.get(t.getToAccountId()));
+        return m;
+    }
+
     public static Map<String, Object> transactionJson(TransactionRecord t) {
         Map<String, Object> m = obj();
         m.put("transactionId", t.getTransactionId());

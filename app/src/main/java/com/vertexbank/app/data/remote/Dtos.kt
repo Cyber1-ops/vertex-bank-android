@@ -82,7 +82,10 @@ data class TransactionDto(
     val transactionType: String,
     val status: String?,
     val description: String?,
-    val timestamp: Long?
+    val timestamp: Long?,
+    /** Owner names of the two accounts (sent by /api/sync; used for notifications). */
+    val fromName: String? = null,
+    val toName: String? = null
 ) {
     fun toEntity() = TransactionEntity(
         transactionId, fromAccountId, toAccountId, amount, transactionType,

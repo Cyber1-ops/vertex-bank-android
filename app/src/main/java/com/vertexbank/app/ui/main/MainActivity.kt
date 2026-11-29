@@ -1,6 +1,15 @@
 package com.vertexbank.app.ui.main
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import android.widget.Toast
+import com.vertexbank.app.data.remote.SessionEvents
+import com.vertexbank.app.notifications.TransferNotifier
+import com.vertexbank.app.notifications.TransferWatchService
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -71,10 +80,41 @@ class MainActivity : AppCompatActivity(), SnackbarAnchorProvider {
         setupContentInsets()
 
         viewModel.loggedOut.observe(this) { event -> event.getIfNotHandled()?.let { goToLogin() } }
+
+        // "You received AED 100.00 from Sara Ali" – also shown in the app while it is open.
+        TransferNotifier.latest.observe(this) { event ->
+            event.getIfNotHandled()?.let { msg ->
+                Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG).setAnchorView(snackbarAnchor()).show()
+            }
+        }
+        askNotificationPermission()
+        // Server mode: keep syncing (and notifying) even when the app is in the background.
+        TransferWatchService.start(this)
+
+        // Server restarted / session timed out: log in again instead of failing silently.
+        SessionEvents.expired.observe(this) { event ->
+            event.getIfNotHandled()?.let {
+                Toast.makeText(this, R.string.session_expired, Toast.LENGTH_LONG).show()
+                viewModel.logout()
+            }
+        }
         viewModel.syncMessage.observe(this) { event ->
             event.getIfNotHandled()?.let { msg ->
                 Snackbar.make(binding.root, msg, Snackbar.LENGTH_SHORT).setAnchorView(snackbarAnchor()).show()
             }
+        }
+    }
+
+    /** Android 13+ asks the user before an app may post notifications. */
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* result not needed */ }
+
+    private fun askNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 
@@ -113,6 +153,7 @@ class MainActivity : AppCompatActivity(), SnackbarAnchorProvider {
         if (::binding.isInitialized && binding.bottomNav.isVisible) binding.bottomNav else null
 
     private fun goToLogin() {
+        TransferWatchService.stop(this)
         startActivity(
             Intent(this, AuthActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

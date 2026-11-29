@@ -49,7 +49,7 @@ class AuthRepository(
         if (user.role == "ADMIN") return Outcome.Error("Admin accounts must use the web portal")
 
         withContext(Dispatchers.IO) { userDao.upsert(user.toEntity()) }
-        remote.pull(user.userId)
+        remote.pull(user.userId, notify = false)
         session.userId = user.userId
         return Outcome.Success(user.userId)
     }

@@ -110,6 +110,23 @@ interface TransactionDao {
     )
     fun observeForUser(userId: Long, limit: Int): LiveData<List<TransactionEntity>>
 
+    /** Ids of every transaction of the user already stored on the phone (to detect new ones). */
+    @Query(
+        """SELECT transactionId FROM `transaction`
+           WHERE fromAccountId IN (SELECT accountId FROM account WHERE userId = :userId)
+              OR toAccountId IN (SELECT accountId FROM account WHERE userId = :userId)"""
+    )
+    suspend fun idsForUser(userId: Long): List<Long>
+
+    /** Server mode: drop cached transactions the server no longer returns (keeps the phone identical). */
+    @Query(
+        """DELETE FROM `transaction`
+           WHERE (fromAccountId IN (SELECT accountId FROM account WHERE userId = :userId)
+               OR toAccountId IN (SELECT accountId FROM account WHERE userId = :userId))
+             AND transactionId NOT IN (:keepIds)"""
+    )
+    suspend fun deleteForUserExcept(userId: Long, keepIds: List<Long>)
+
     @Query(
         """SELECT * FROM `transaction`
            WHERE fromAccountId = :accountId OR toAccountId = :accountId
